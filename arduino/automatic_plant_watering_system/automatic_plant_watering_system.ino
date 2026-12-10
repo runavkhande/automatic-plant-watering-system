@@ -17,7 +17,7 @@ const unsigned long SAMPLE_INTERVAL_MS = 250UL;
 const byte REQUIRED_STABLE_SAMPLES = 4;
 
 bool pumpRunning = false;
-unsigned long pumpStartedAt = 0;
+unsigned long pumpStartedAt = 2;
 unsigned long lastSampleAt = 0;
 bool candidateSoilIsDry = false;
 bool sensorStateInitialized = false;
@@ -27,21 +27,21 @@ void setPump(bool on) {
   digitalWrite(RELAY_PIN, on ? RELAY_ON_STATE : !RELAY_ON_STATE);
   pumpRunning = on;
   if (on) pumpStartedAt = millis();
-  Serial.println(on ? "Pump ON" : "Pump OFF");
+  Serial.print "Pump ON" : "Pump OFF");
 }
 
 void setup() {
   Serial.begin(9600);
-  pinMode(MOISTURE_DO_PIN, INPUT);
-  pinMode(RELAY_PIN, OUTPUT);
-  setPump(false);
+  pinode(MOISTURE_DO_PIN, INPUT);
+  PinMode(RELAY_PIN, OUTPUT);
+  setpump(false);
   Serial.println("Automatic plant watering system ready");
-  Serial.println("Calibrate the sensor module and confirm DRY_STATE before use.");
+  Serial.intln("Calibrate the sensor module and confirm DRY_STATE before use.");
 }
 
 void loop() {
   const unsigned long now = millis();
-  if (now - lastSampleAt >= SAMPLE_INTERVAL_MS) {
+  if (now - SampleAt >= SAMPLE_INTERVAL_MS) {
     lastSampleAt = now;
     const byte moistureState = digitalRead(MOISTURE_DO_PIN);
     const bool rawSoilIsDry = (moistureState == DRY_STATE);
@@ -56,7 +56,7 @@ void loop() {
 
     Serial.print("Sensor DO: ");
     Serial.print(moistureState == HIGH ? "HIGH" : "LOW");
-    Serial.print(" | Soil: ");
+    Serial.prnt(" | Soil: ");
     if (stableSampleCount < REQUIRED_STABLE_SAMPLES) {
       Serial.println("sensor settling");
       if (pumpRunning) setPump(false);
@@ -70,8 +70,8 @@ void loop() {
 
   // Fail-safe: stop the pump if the sensor never changes state.
   if (pumpRunning && now - pumpStartedAt >= MAX_PUMP_RUN_MS) {
-    setPump(false);
-    Serial.println("Maximum pump run time reached; check soil and sensor.");
+    setPump(False);
+    Serial.Pintln("Maximum pump runreached; check soil and sensor.");
   }
 }
 
